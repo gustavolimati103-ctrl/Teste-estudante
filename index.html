@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maria Bella Make | Beleza & Sofisticação</title>
+  
+  <!-- Fontes Sofisticadas e Simples (Google Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Ícones (Lucide Icons) -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              pink: '#F8D7E3',
+              pinkDark: '#D96B93',
+              pinkLight: '#FFF5F8',
+              black: '#121212',
+              gold: '#C9A255',
+              goldLight: '#E5C885',
+            }
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Animações suaves e utilitários */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in { animation: fadeIn 0.4s ease-out forwards; }
+  </style>
+</head>
+<body class="bg-brand-pinkLight text-brand-black font-sans antialiased selection:bg-brand-pinkDark selection:text-white">
+
+  <!-- Barra de Aviso Superior -->
+  <div class="bg-brand-black text-brand-goldLight text-xs text-center py-2 px-4 tracking-wide font-medium">
+    ✨ Frete grátis para todo o Rio de Janeiro em compras acima de R$ 150,00
+  </div>
+
+  <!-- 1. TOPO (Header Fixo) -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-brand-pink shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+      
+      <!-- Botão Menu Mobile -->
+      <button onclick="toggleMenu()" class="p-2 -ml-2 text-brand-black hover:text-brand-pinkDark md:hidden" aria-label="Abrir Menu">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+
+      <!-- Logo -->
+      <a href="#" class="font-serif text-2xl md:text-3xl font-bold tracking-tight text-brand-black flex items-center gap-1">
+        Maria Bella <span class="text-brand-gold italic font-semibold">Make</span>
+      </a>
+
+      <!-- Menu Desktop -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
+        <a href="#categorias" class="hover:text-brand-pinkDark transition">Categorias</a>
+        <a href="#catalogo" class="hover:text-brand-pinkDark transition">Mais Vendidos</a>
+        <a href="#promocoes" class="hover:text-brand-pinkDark transition">Promoções</a>
+        <a href="#sobre" class="hover:text-brand-pinkDark transition">Sobre</a>
+        <a href="#avaliacoes" class="hover:text-brand-pinkDark transition">Avaliações</a>
+      </nav>
+
+      <!-- Ações: Busca e Carrinho -->
+      <div class="flex items-center gap-2">
+        <button onclick="toggleSearch()" class="p-2 text-brand-black hover:text-brand-pinkDark transition" aria-label="Buscar">
+          <i data-lucide="search" class="w-5 h-5"></i>
+        </button>
+        
+        <button onclick="toggleCart()" class="relative p-2 text-brand-black hover:text-brand-pinkDark transition" aria-label="Carrinho">
+          <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+          <span id="cart-badge" class="absolute top-0.5 right-0.5 bg-brand-pinkDark text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Barra de Busca Expansível -->
+    <div id="search-bar" class="hidden border-t border-brand-pink bg-white px-4 py-3">
+      <div class="max-w-2xl mx-auto relative">
+        <input 
+          type="text" 
+          id="search-input" 
+          oninput="filterProducts()"
+          placeholder="O que você procura hoje? Ex: Batom, Base, Iluminador..." 
+          class="w-full pl-10 pr-4 py-2 rounded-full border border-brand-pink focus:outline-none focus:border-brand-gold text-sm"
+        >
+        <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3.5 top-2.5"></i>
+      </div>
+    </div>
+  </header>
+
+  <!-- Menu Lateral Mobile -->
+  <div id="mobile-menu" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleMenu()" class="absolute inset-0 bg-black/50 backdrop-blur-xs"></div>
+    <div class="relative w-72 max-w-[80vw] h-full bg-white p-6 flex flex-col justify-between shadow-2xl">
+      <div>
+        <div class="flex items-center justify-between pb-6 border-b border-brand-pink">
+          <span class="font-serif text-2xl font-bold">Maria Bella <span class="text-brand-gold italic">Make</span></span>
+          <button onclick="toggleMenu()" class="p-1 text-gray-500"><i data-lucide="x" class="w-6 h-6"></i></button>
+        </div>
+        <nav class="flex flex-col gap-4 mt-6 font-medium text-base">
+          <a href="#categorias" onclick="toggleMenu()" class="py-1 hover:text-brand-pinkDark">Categorias</a>
+          <a href="#catalogo" onclick="toggleMenu()" class="py-1 hover:text-brand-pinkDark">Mais Vendidos</a>
+          <a href="#promocoes" onclick="toggleMenu()" class="py-1 hover:text-brand-pinkDark">Promoções & Lançamentos</a>
+          <a href="#sobre" onclick="toggleMenu()" class="py-1 hover:text-brand-pinkDark">Sobre a Loja</a>
+          <a href="#avaliacoes" onclick="toggleMenu()" class="py-1 hover:text-brand-pinkDark">Avaliações</a>
+          <a href="#rodape" onclick="toggleMenu()" class="py-1 hover:text-brand-pinkDark">Contato & Endereço</a>
+        </nav>
+      </div>
+      <div class="pt-6 border-t border-brand-pink text-xs text-gray-500">
+        <p class="font-semibold text-brand-black mb-1">Atendimento WhatsApp</p>
+        <p>+55 21 98243-7928</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. BANNER PRINCIPAL -->
+  <section class="relative bg-brand-black text-white overflow-hidden">
+    <div class="absolute inset-0 opacity-45">
+      <img 
+        src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=1200&q=80" 
+        alt="Maquiagens sofisticadas Maria Bella Make" 
+        class="w-full h-full object-cover object-center"
+      >
+    </div>
+    <div class="absolute inset-0 bg-gradient-to-t from-brand-black via-brand-black/60 to-transparent"></div>
+    
+    <div class="relative max-w-6xl mx-auto px-5 py-20 md:py-28 flex flex-col items-start justify-end min-h-[440px]">
+      <span class="inline-block px-3 py-1 mb-4 text-xs uppercase tracking-widest font-semibold bg-brand-gold/20 text-brand-goldLight border border-brand-gold/40 rounded-full">
+        Coleção Exclusiva
+      </span>
+      <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-bold leading-tight max-w-xl mb-4">
+        O brilho que faltava para revelar a sua melhor versão.
+      </h1>
+      <p class="text-gray-200 text-sm sm:text-base max-w-md mb-8 leading-relaxed">
+        Produtos selecionados com alta pigmentação, longa duração e acabamento impecável para realçar sua beleza todos os dias.
+      </p>
+      <a href="#catalogo" class="inline-flex items-center gap-2 bg-brand-gold hover:bg-brand-goldLight text-brand-black font-bold text-sm px-7 py-3.5 rounded-full transition transform hover:scale-105 shadow-lg">
+        Comprar agora
+        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+      </a>
+    </div>
+  </section>
+
+  <!-- 3. CATEGORIAS -->
+  <section id="categorias" class="max-w-6xl mx-auto px-4 pt-10 pb-4">
+    <div class="flex items-center justify-between mb-4">
+      <h2 class="font-serif text-2xl md:text-3xl font-bold">Navegue por Categorias</h2>
+      <button onclick="resetFilters()" class="text-xs font-semibold text-brand-pinkDark underline">Ver tudo</button>
+    </div>
+
+    <div class="flex gap-3 overflow-x-auto no-scrollbar pb-2">
+      <button onclick="selectCategory('todos')" data-cat="todos" class="cat-btn active shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold bg-brand-black text-white border border-brand-black transition">
+        ✨ Todos
+      </button>
+      <button onclick="selectCategory('rosto')" data-cat="rosto" class="cat-btn shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-brand-black border border-brand-pink hover:border-brand-gold transition">
+        👩🏻 Rosto
+      </button>
+      <button onclick="selectCategory('olhos')" data-cat="olhos" class="cat-btn shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-brand-black border border-brand-pink hover:border-brand-gold transition">
+        👁️ Olhos
+      </button>
+      <button onclick="selectCategory('labios')" data-cat="labios" class="cat-btn shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-brand-black border border-brand-pink hover:border-brand-gold transition">
+        💋 Lábios
+      </button>
+      <button onclick="selectCategory('pinceis')" data-cat="pinceis" class="cat-btn shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-brand-black border border-brand-pink hover:border-brand-gold transition">
+        🖌️ Pincéis
+      </button>
+      <button onclick="selectCategory('skincare')" data-cat="skincare" class="cat-btn shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-brand-black border border-brand-pink hover:border-brand-gold transition">
+        🧴 Skincare
+      </button>
+    </div>
+  </section>
+
+  <!-- 4. MAIS VENDIDOS & CATÁLOGO COM FILTRO DE PREÇO -->
+  <section id="catalogo" class="max-w-6xl mx-auto px-4 py-8">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+      <div>
+        <span class="text-xs uppercase tracking-widest text-brand-gold font-bold">Favoritos das Clientes</span>
+        <h2 class="font-serif text-3xl font-bold mt-1">Mais Vendidos</h2>
+      </div>
+
+      <!-- Filtro de Preço -->
+      <div class="flex items-center gap-2">
+        <label for="price-filter" class="text-xs font-semibold text-gray-600">Filtrar preço:</label>
+        <select id="price-filter" onchange="filterProducts()" class="bg-white border border-brand-pink text-sm rounded-full px-4 py-2 focus:outline-none focus:border-brand-gold">
+          <option value="all">Todos os preços</option>
+          <option value="under50">Até R$ 50,00</option>
+          <option value="50to100">De R$ 50 a R$ 100</option>
+          <option value="over100">Acima de R$ 100</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Grade de Produtos (Renderizada via JS) -->
+    <div id="products-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-6">
+      <!-- Os produtos aparecem aqui automaticamente -->
+    </div>
+
+    <!-- Mensagem caso nenhum produto seja encontrado -->
+    <div id="empty-state" class="hidden text-center py-12 bg-white rounded-2xl border border-brand-pink">
+      <p class="text-gray-500 text-sm mb-3">Nenhum produto encontrado com esses filtros.</p>
+      <button onclick="resetFilters()" class="px-5 py-2 bg-brand-black text-white text-xs font-semibold rounded-full">Limpar filtros</button>
+    </div>
+  </section>
+
+  <!-- 5. PROMOÇÕES E LANÇAMENTOS -->
+  <section id="promocoes" class="bg-brand-black text-white py-12 px-4 my-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <span class="text-xs uppercase tracking-widest text-brand-gold font-bold">Oportunidades</span>
+          <h2 class="font-serif text-3xl font-bold mt-1">Promoções & Lançamentos</h2>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Card Promoção -->
+        <div class="relative rounded-2xl overflow-hidden bg-zinc-900 border border-brand-gold/30 p-6 flex flex-col justify-between min-h-[210px]">
+          <div class="relative z-10 max-w-xs">
+            <span class="inline-block px-2.5 py-0.5 bg-brand-pinkDark text-white text-[11px] font-bold rounded-full mb-2">ATÉ 30% OFF</span>
+            <h3 class="font-serif text-2xl font-bold mb-2">Combo Pele Perfeita</h3>
+            <p class="text-xs text-gray-300 mb-4">Base Matte + Corretivo Líquido + Pó Solto Translúcido com desconto especial.</p>
+            <button onclick="addComboToCart('Combo Pele Perfeita (3 itens)', 119.90)" class="px-5 py-2.5 bg-brand-gold text-brand-black text-xs font-bold rounded-full hover:bg-brand-goldLight transition">
+              Garantir Combo — R$ 119,90
+            </button>
+          </div>
+          <img src="https://images.unsplash.com/photo-1631729371254-42c2892f0e6e?auto=format&fit=crop&w=500&q=80" alt="Combo Pele Perfeita" class="absolute right-0 bottom-0 w-36 h-full object-cover opacity-50 sm:opacity-80">
+        </div>
+
+        <!-- Card Lançamento -->
+        <div class="relative rounded-2xl overflow-hidden bg-zinc-900 border border-brand-pink/30 p-6 flex flex-col justify-between min-h-[210px]">
+          <div class="relative z-10 max-w-xs">
+            <span class="inline-block px-2.5 py-0.5 bg-brand-gold text-brand-black text-[11px] font-bold rounded-full mb-2">NOVIDADE</span>
+            <h3 class="font-serif text-2xl font-bold mb-2">Gloss Labial Diamond Glow</h3>
+            <p class="text-xs text-gray-300 mb-4">Brilho espelhado com ácido hialurônico, sem sensação pegajosa.</p>
+            <button onclick="addComboToCart('Gloss Labial Diamond Glow', 44.90)" class="px-5 py-2.5 bg-white text-brand-black text-xs font-bold rounded-full hover:bg-brand-pink transition">
+              Adicionar — R$ 44,90
+            </button>
+          </div>
+          <img src="https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=500&q=80" alt="Gloss Labial" class="absolute right-0 bottom-0 w-36 h-full object-cover opacity-50 sm:opacity-80">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. SOBRE A LOJA -->
+  <section id="sobre" class="max-w-6xl mx-auto px-4 py-12">
+    <div class="bg-white rounded-3xl p-6 sm:p-10 border border-brand-pink shadow-xs grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+      <div class="rounded-2xl overflow-hidden aspect-4/3 bg-brand-pinkLight">
+        <img 
+          src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=800&q=80" 
+          alt="Sobre a Maria Bella Make" 
+          class="w-full h-full object-cover"
+        >
+      </div>
+      <div>
+        <span class="text-xs uppercase tracking-widest text-brand-gold font-bold">Nossa Essência</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-1 mb-4">Sobre a Maria Bella Make</h2>
+        <p class="text-gray-600 text-sm sm:text-base leading-relaxed mb-4">
+          A <strong>Maria Bella Make</strong> nasceu com o propósito de levar maquiagem de alta qualidade, acessível e sofisticada para mulheres que amam se cuidar e expressar sua personalidade.
+        </p>
+        <p class="text-gray-600 text-sm sm:text-base leading-relaxed mb-6">
+          Trabalhamos com curadoria rigorosa das melhores marcas nacionais e importadas, produtos cruelty-free e atendimento personalizado para ajudar você a encontrar o tom e a textura ideais para a sua pele.
+        </p>
+        <div class="grid grid-cols-3 gap-3 text-center pt-4 border-t border-brand-pink">
+          <div>
+            <p class="font-serif text-2xl font-bold text-brand-pinkDark">100%</p>
+            <p class="text-[11px] text-gray-500">Produtos Originais</p>
+          </div>
+          <div>
+            <p class="font-serif text-2xl font-bold text-brand-gold">Cruelty</p>
+            <p class="text-[11px] text-gray-500">Livre de Crueldade</p>
+          </div>
+          <div>
+            <p class="font-serif text-2xl font-bold text-brand-black">Rápido</p>
+            <p class="text-[11px] text-gray-500">Envio no Mesmo Dia</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. AVALIAÇÕES DE CLIENTES -->
+  <section id="avaliacoes" class="max-w-6xl mx-auto px-4 py-10">
+    <div class="text-center max-w-lg mx-auto mb-8">
+      <span class="text-xs uppercase tracking-widest text-brand-gold font-bold">Quem usa, ama</span>
+      <h2 class="font-serif text-3xl font-bold mt-1">Avaliações de Clientes</h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <!-- Depoimento 1 -->
+      <div class="bg-white p-6 rounded-2xl border border-brand-pink shadow-xs">
+        <div class="flex text-brand-gold mb-3">★★★★★</div>
+        <p class="text-sm text-gray-600 italic mb-4">
+          "Amei o atendimento pelo WhatsApp! Me ajudaram a escolher o tom exato da base e chegou super rápido aqui no Rio. Com certeza comprarei novamente."
+        </p>
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-brand-pink flex items-center justify-center font-bold text-brand-pinkDark text-xs">CM</div>
+          <div>
+            <p class="text-xs font-bold">Camila Martins</p>
+            <p class="text-[11px] text-gray-400">Cliente verificada</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Depoimento 2 -->
+      <div class="bg-white p-6 rounded-2xl border border-brand-pink shadow-xs">
+        <div class="flex text-brand-gold mb-3">★★★★★</div>
+        <p class="text-sm text-gray-600 italic mb-4">
+          "O Gloss Diamond Glow e a paleta de sombras são perfeitos! Fixação maravilhosa e embalagem super caprichada, parece presente."
+        </p>
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-brand-pink flex items-center justify-center font-bold text-brand-pinkDark text-xs">JS</div>
+          <div>
+            <p class="text-xs font-bold">Juliana Souza</p>
+            <p class="text-[11px] text-gray-400">Cliente verificada</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Depoimento 3 -->
+      <div class="bg-white p-6 rounded-2xl border border-brand-pink shadow-xs">
+        <div class="flex text-brand-gold mb-3">★★★★★</div>
+        <p class="text-sm text-gray-600 italic mb-4">
+          "Preços justos e produtos maravilhosos. O kit de pincéis é super macio e não solta cerdas. Minha loja favorita de make!"
+        </p>
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-brand-pink flex items-center justify-center font-bold text-brand-pinkDark text-xs">RA</div>
+          <div>
+            <p class="text-xs font-bold">Rafaela Almeida</p>
+            <p class="text-[11px] text-gray-400">Cliente verificada</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. RODAPÉ -->
+  <footer id="rodape" class="bg-brand-black text-gray-300 pt-12 pb-24 md:pb-12 px-4 mt-8">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 pb-8 border-b border-zinc-800">
+      
+      <!-- Marca -->
+      <div>
+        <span class="font-serif text-2xl font-bold text-white">Maria Bella <span class="text-brand-gold italic">Make</span></span>
+        <p class="text-xs text-gray-400 mt-3 leading-relaxed">
+          Realçando sua beleza natural com elegância, qualidade e carinho em cada detalhe.
+        </p>
+        <a href="https://instagram.com" target="_blank" class="inline-flex items-center gap-2 mt-4 text-xs text-brand-goldLight hover:underline">
+          <i data-lucide="instagram" class="w-4 h-4"></i> @mariabellamake
+        </a>
+      </div>
+
+      <!-- Endereço e Horário -->
+      <div>
+        <h4 class="text-white font-semibold text-sm mb-3">Loja & Atendimento</h4>
+        <ul class="space-y-2 text-xs text-gray-400">
+          <li class="flex items-start gap-2">
+            <i data-lucide="map-pin" class="w-4 h-4 text-brand-gold shrink-0 mt-0.5"></i>
+            <span>Rua Exemplo das Flores, 123 - Rio de Janeiro, RJ</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <i data-lucide="clock" class="w-4 h-4 text-brand-gold shrink-0 mt-0.5"></i>
+            <span>Seg a Sáb: 09h às 19h</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <i data-lucide="phone" class="w-4 h-4 text-brand-gold shrink-0 mt-0.5"></i>
+            <span>+55 21 98243-7928</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Formas de Pagamento -->
+      <div>
+        <h4 class="text-white font-semibold text-sm mb-3">Formas de Pagamento</h4>
+        <div class="flex flex-wrap gap-2 text-xs">
+          <span class="px-2.5 py-1 bg-zinc-900 border border-zinc-700 rounded">Pix (5% OFF)</span>
+          <span class="px-2.5 py-1 bg-zinc-900 border border-zinc-700 rounded">Cartão de Crédito</span>
+          <span class="px-2.5 py-1 bg-zinc-900 border border-zinc-700 rounded">Cartão de Débito</span>
+          <span class="px-2.5 py-1 bg-zinc-900 border border-zinc-700 rounded">Link de Pagamento</span>
+        </div>
+      </div>
+
+      <!-- Entrega -->
+      <div>
+        <h4 class="text-white font-semibold text-sm mb-3">Entrega</h4>
+        <ul class="space-y-2 text-xs text-gray-400">
+          <li>• Motoboy / Entrega Expressa (RJ)</li>
+          <li>• Correios (PAC e Sedex para todo Brasil)</li>
+          <li>• Retirada na loja física sem custo</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="max-w-6xl mx-auto pt-6 text-center text-xs text-gray-500">
+      © 2026 Maria Bella Make. Todos os direitos reservados.
+    </div>
+  </footer>
+
+  <!-- BOTÃO FLUTUANTE WHATSAPP -->
+  <a 
+    href="https://wa.me/5521982437928?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Maria%20Bella%20Make%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." 
+    target="_blank" 
+    aria-label="Falar no WhatsApp"
+    class="fixed bottom-5 right-5 z-40 bg-[#25D366] hover:bg-[#20bd5a] text-white p-3.5 rounded-full shadow-xl flex items-center gap-2 transition transform hover:scale-105"
+  >
+    <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+    <span class="hidden sm:inline text-xs font-bold pr-1">Dúvidas?</span>
+  </a>
+
+  <!-- GAVETA DO CARRINHO (Cart Drawer) -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleCart()" class="absolute inset-0 bg-black/50 backdrop-blur-xs"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-white shadow-2xl flex flex-col">
+      
+      <!-- Cabeçalho do Carrinho -->
+      <div class="p-5 border-b border-brand-pink flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="shopping-bag" class="w-5 h-5 text-brand-pinkDark"></i>
+          <h3 class="font-serif text-2xl font-bold">Sua Sacola</h3>
+        </div>
+        <button onclick="toggleCart()" class="p-1 text-gray-500 hover:text-brand-black">
+          <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+      </div>
+
+      <!-- Lista de Itens -->
+      <div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-4">
+        <!-- Itens adicionados aparecem aqui -->
+      </div>
+
+      <!-- Rodapé do Carrinho & Envio WhatsApp -->
+      <div class="p-5 border-t border-brand-pink bg-brand-pinkLight">
+        <div class="flex justify-between items-center mb-4">
+          <span class="text-sm text-gray-600">Total do Pedido</span>
+          <span id="cart-total" class="font-serif text-2xl font-bold text-brand-black">R$ 0,00</span>
+        </div>
+        <button 
+          onclick="checkoutWhatsApp()" 
+          class="w-full py-3.5 px-6 bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-sm rounded-full shadow-md flex items-center justify-center gap-2 transition"
+        >
+          <span>Finalizar Pedido pelo WhatsApp</span>
+          <i data-lucide="send" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast de Notificação -->
+  <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 bg-brand-black text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-300">
+    Produto adicionado à sacola! ✨
+  </div>
+
+  <!-- JAVASCRIPT DA LOJA -->
+  <script>
+    // Inicializa ícones
+    lucide.createIcons();
+
+    // NÚMERO DO WHATSAPP DA LOJA (Apenas números com DDI + DDD)
+    const WHATSAPP_NUMBER = "5521982437928";
+
+    // ==========================================
+    // LISTA DE PRODUTOS (Edite aqui facilmente!)
+    // ==========================================
+    const products = [
+      {
+        id: 1,
+        name: "Base Líquida Velvet Matte",
+        category: "rosto",
+        price: 69.90,
+        oldPrice: 84.90,
+        tag: "Mais Vendido",
+        image: "https://images.unsplash.com/photo-1631729371254-42c2892f0e6e?auto=format&fit=crop&w=500&q=80"
+      },
+      {
+        id: 2,
+        name: "Batom Líquido Rose Gold",
+        category: "labios",
+        price: 39.90,
+        oldPrice: null,
+        tag: "Destaque",
+        image: "https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=500&q=80"
+      },
+      {
+        id: 3,
+        name: "Paleta de Sombras Nude Glam",
+        category: "olhos",
+        price: 89.90,
+        oldPrice: 109.90,
+        tag: "-18%",
+        image: "https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=500&q=80"
+      },
+      {
+        id: 4,
+        name: "Kit 8 Pincéis Profissionais",
+        category: "pinceis",
+        price: 115.00,
+        oldPrice: null,
+        tag: "Completo",
+        image: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=500&q=80"
+      },
+      {
+        id: 5,
+        name: "Sérum Facial Hidratante Glow",
+        category: "skincare",
+        price: 58.90,
+        oldPrice: null,
+        tag: "Pré-Make",
+        image: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=500&q=80"
+      },
+      {
+        id: 6,
+        name: "Máscara de Cílios Volume Extra",
+        category: "olhos",
+        price: 45.90,
+        oldPrice: null,
+        tag: "À prova d'água",
+        image: "https://images.unsplash.com/photo-1631214524020-7e18db9a8f92?auto=format&fit=crop&w=500&q=80"
+      },
+      {
+        id: 7,
+        name: "Blush Compacto Pêssego Chic",
+        category: "rosto",
+        price: 42.00,
+        oldPrice: 52.00,
+        tag: "Oferta",
+        image: "https://images.unsplash.com/photo-1599733589046-10c005739ef9?auto=format&fit=crop&w=500&q=80"
+      },
+      {
+        id: 8,
+        name: "Lip Oil Hidratante Frutas Vermelhas",
+        category: "labios",
+        price: 34.90,
+        oldPrice: null,
+        tag: "Lançamento",
+        image: "https://images.unsplash.com/photo-1619451334792-150fd785ee74?auto=format&fit=crop&w=500&q=80"
+      }
+    ];
+
+    let currentCategory = 'todos';
+    let cart = [];
+
+    // Formata moeda para Real Brasileiro
+    function formatBRL(value) {
+      return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    // Renderiza os produtos na tela
+    function renderProducts(list) {
+      const grid = document.getElementById('products-grid');
+      const empty = document.getElementById('empty-state');
+      grid.innerHTML = '';
+
+      if (list.length === 0) {
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      list.forEach(product => {
+        const card = document.createElement('div');
+        card.className = "bg-white rounded-2xl border border-brand-pink overflow-hidden flex flex-col justify-between shadow-xs hover:shadow-md transition animate-fade-in";
+        card.innerHTML = `
+          <div>
+            <div class="relative aspect-square bg-brand-pinkLight overflow-hidden">
+              <img src="${product.image}" alt="${product.name}" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+              ${product.tag ? `<span class="absolute top-2.5 left-2.5 bg-brand-black/85 text-brand-goldLight text-[10px] font-bold px-2.5 py-1 rounded-full">${product.tag}</span>` : ''}
+            </div>
+            <div class="p-3.5">
+              <span class="text-[10px] uppercase tracking-wider text-gray-400 font-semibold">${product.category}</span>
+              <h3 class="font-medium text-sm text-brand-black line-clamp-2 mt-0.5 min-h-[40px]">${product.name}</h3>
+              <div class="mt-2 flex items-baseline gap-2">
+                <span class="font-bold text-base text-brand-black">${formatBRL(product.price)}</span>
+                ${product.oldPrice ? `<span class="text-xs text-gray-400 line-through">${formatBRL(product.oldPrice)}</span>` : ''}
+              </div>
+            </div>
+          </div>
+          <div class="px-3.5 pb-3.5">
+            <button 
+              onclick="addToCart(${product.id})" 
+              class="w-full py-2.5 px-3 bg-brand-black hover:bg-brand-pinkDark text-white text-xs font-semibold rounded-xl transition flex items-center justify-center gap-1.5 active:scale-95"
+            >
+              <i data-lucide="shopping-bag" class="w-3.5 h-3.5"></i>
+              Adicionar ao carrinho
+            </button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+      lucide.createIcons();
+    }
+
+    // Selecionar Categoria
+    function selectCategory(category) {
+      currentCategory = category;
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        if (btn.dataset.cat === category) {
+          btn.classList.remove('bg-white', 'text-brand-black', 'border-brand-pink');
+          btn.classList.add('bg-brand-black', 'text-white', 'border-brand-black');
+        } else {
+          btn.classList.add('bg-white', 'text-brand-black', 'border-brand-pink');
+          btn.classList.remove('bg-brand-black', 'text-white', 'border-brand-black');
+        }
+      });
+      filterProducts();
+    }
+
+    // Filtrar por Categoria, Preço e Busca
+    function filterProducts() {
+      const priceFilter = document.getElementById('price-filter').value;
+      const searchTerm = document.getElementById('search-input').value.toLowerCase();
+
+      const filtered = products.filter(p => {
+        const matchCat = currentCategory === 'todos' || p.category === currentCategory;
+        const matchSearch = p.name.toLowerCase().includes(searchTerm) || p.category.toLowerCase().includes(searchTerm);
+        
+        let matchPrice = true;
+        if (priceFilter === 'under50') matchPrice = p.price <= 50;
+        if (priceFilter === '50to100') matchPrice = p.price > 50 && p.price <= 100;
+        if (priceFilter === 'over100') matchPrice = p.price > 100;
+
+        return matchCat && matchSearch && matchPrice;
+      });
+
+      renderProducts(filtered);
+    }
+
+    function resetFilters() {
+      document.getElementById('price-filter').value = 'all';
+      document.getElementById('search-input').value = '';
+      selectCategory('todos');
+    }
+
+    // Adicionar Produto ao Carrinho
+    function addToCart(productId) {
+      const product = products.find(p => p.id === productId);
+      const existing = cart.find(item => item.id === productId);
+
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...product, qty: 1 });
+      }
+      updateCartUI();
+      showToast();
+    }
+
+    // Adicionar Combo/Promoção
+    function addComboToCart(name, price) {
+      const existing = cart.find(item => item.name === name);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          id: Date.now(),
+          name: name,
+          price: price,
+          image: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=200&q=80",
+          qty: 1
+        });
+      }
+      updateCartUI();
+      showToast();
+    }
+
+    // Alterar Quantidade
+    function changeQty(index, delta) {
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      updateCartUI();
+    }
+
+    // Atualizar Interface do Carrinho
+    function updateCartUI() {
+      const badge = document.getElementById('cart-badge');
+      const itemsContainer = document.getElementById('cart-items');
+      const totalEl = document.getElementById('cart-total');
+
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+      badge.textContent = totalQty;
+      totalEl.textContent = formatBRL(totalPrice);
+
+      if (cart.length === 0) {
+        itemsContainer.innerHTML = `
+          <div class="text-center py-12 text-gray-400">
+            <p class="text-sm">Sua sacola está vazia.</p>
+            <p class="text-xs mt-1">Escolha suas makes favoritas para começar!</p>
+          </div>
+        `;
+        return;
+      }
+
+      itemsContainer.innerHTML = cart.map((item, idx) => `
+        <div class="flex items-center gap-3 bg-brand-pinkLight/60 p-3 rounded-xl border border-brand-pink">
+          <img src="${item.image}" alt="${item.name}" class="w-14 h-14 rounded-lg object-cover">
+          <div class="flex-1 min-w-0">
+            <h4 class="text-xs font-bold text-brand-black truncate">${item.name}</h4>
+            <p class="text-xs text-brand-pinkDark font-semibold mt-0.5">${formatBRL(item.price)}</p>
+            <div class="flex items-center gap-2 mt-2">
+              <button onclick="changeQty(${idx}, -1)" class="w-6 h-6 rounded-full bg-white border border-brand-pink text-xs font-bold">-</button>
+              <span class="text-xs font-semibold">${item.qty}</span>
+              <button onclick="changeQty(${idx}, 1)" class="w-6 h-6 rounded-full bg-white border border-brand-pink text-xs font-bold">+</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Enviar Pedido para o WhatsApp
+    function checkoutWhatsApp() {
+      if (cart.length === 0) {
+        alert("Adicione pelo menos um produto à sacola antes de finalizar.");
+        return;
+      }
+
+      let message = "Olá, *Maria Bella Make*! ✨ Gostaria de fazer o seguinte pedido:\n\n";
+      let total = 0;
+
+      cart.forEach(item => {
+        const subtotal = item.price * item.qty;
+        total += subtotal;
+        message += `• ${item.qty}x ${item.name} — ${formatBRL(subtotal)}\n`;
+      });
+
+      message += `\n*Total do Pedido: ${formatBRL(total)}*\n\nPoderia me informar as opções de entrega e pagamento?`;
+
+      const encoded = encodeURIComponent(message);
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encoded}`, '_blank');
+    }
+
+    // Controles de Abertura/Fechamento
+    function toggleCart() {
+      document.getElementById('cart-drawer').classList.toggle('hidden');
+    }
+    function toggleMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+    function toggleSearch() {
+      const bar = document.getElementById('search-bar');
+      bar.classList.toggle('hidden');
+      if (!bar.classList.contains('hidden')) {
+        document.getElementById('search-input').focus();
+      }
+    }
+    function showToast() {
+      const toast = document.getElementById('toast');
+      toast.classList.remove('opacity-0');
+      setTimeout(() => toast.classList.add('opacity-0'), 2000);
+    }
+
+    // Inicializa a vitrine
+    renderProducts(products);
+    updateCartUI();
+  </script>
+</body>
+</html>
